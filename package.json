@@ -1,5 +1,5 @@
 {
-  "name": "envcheck",
+  "name": "env_check",
   "version": "1.0.0",
   "description": "Validate your .env before your app starts. Fail fast with one clear message instead of a cryptic crash three files deep. Zero dependencies.",
   "bin": {
