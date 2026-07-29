@@ -1,0 +1,30 @@
+{
+  "name": "envcheck",
+  "version": "1.0.0",
+  "description": "Validate your .env before your app starts. Fail fast with one clear message instead of a cryptic crash three files deep. Zero dependencies.",
+  "bin": {
+    "envcheck": "bin/envcheck.js"
+  },
+  "main": "lib/index.js",
+  "files": [
+    "bin",
+    "lib"
+  ],
+  "engines": {
+    "node": ">=14"
+  },
+  "keywords": [
+    "env",
+    "dotenv",
+    "config",
+    "validation",
+    "environment-variables",
+    "devtools"
+  ],
+  "license": "MIT",
+  "author": "Cybergeon Technologies",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Cybergeon-Technologies/envcheck.git"
+  }
+}
