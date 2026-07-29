@@ -1,0 +1,23 @@
+name: envcheck
+
+on: [push, pull_request]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate .env.example matches schema
+        run: npx envcheck example --out /tmp/generated.env.example
+
+      # Add your real staging/CI env vars as GitHub Actions secrets, then:
+      # - name: Validate CI environment
+      #   run: npx envcheck validate
+      #   env:
+      #     DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      #     NODE_ENV: test
