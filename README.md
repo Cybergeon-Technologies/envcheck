@@ -11,13 +11,13 @@ envcheck checks everything up front, at boot, and tells you exactly what's wrong
 ## Install
 
 ```bash
-npm install --save-dev envcheck-cli
+npm install --save-dev @cybergeon-technologies/envcheck-cli
 ```
 
 Or run it without installing:
 
 ```bash
-npx envcheck-cli validate
+npx @cybergeon-technologies/envcheck-cli validate
 ```
 
 ## Quick start
@@ -25,7 +25,7 @@ npx envcheck-cli validate
 **1. Generate a schema from your current `.env`:**
 
 ```bash
-npx envcheck-cli init
+npx @cybergeon-technologies/envcheck-cli init
 ```
 
 This scans your `.env`, guesses a reasonable type for each variable (string, number, port, boolean, url, email), and writes `envcheck.config.json`. Review it — the type guesses are a starting point, not gospel.
@@ -33,7 +33,7 @@ This scans your `.env`, guesses a reasonable type for each variable (string, num
 **2. Validate anytime:**
 
 ```bash
-npx envcheck-cli validate
+npx @cybergeon-technologies/envcheck-cli validate
 ```
 
 ```
@@ -49,7 +49,7 @@ npx envcheck-cli validate
 
 ```js
 // at the very top of your app's entry file
-const { validateOrExit } = require('envcheck-cli');
+const { validateOrExit } = require('@cybergeon-technologies/envcheck-cli');
 const env = validateOrExit();
 
 // env.PORT is a real number, env.DEBUG is a real boolean —
@@ -62,7 +62,7 @@ If validation fails, `validateOrExit()` prints every problem and exits the proce
 **4. Keep `.env.example` in sync automatically:**
 
 ```bash
-npx envcheck-cli example
+npx @cybergeon-technologies/envcheck-cli example
 ```
 
 Generates `.env.example` straight from your schema, including comments for descriptions and allowed enum values. No more onboarding docs going stale.
@@ -93,11 +93,11 @@ Generates `.env.example` straight from your schema, including comments for descr
 ## CLI reference
 
 ```
-envcheck init                    Scaffold envcheck.config.json from your current .env
-envcheck validate                 Validate against the schema
+npx @cybergeon-technologies/envcheck-cli init       Scaffold envcheck.config.json from your current .env
+npx @cybergeon-technologies/envcheck-cli validate    Validate against the schema
   --env-file <path>               (default: .env)
   --schema <path>                 (default: envcheck.config.json)
-envcheck example                  Generate .env.example from the schema
+npx @cybergeon-technologies/envcheck-cli example     Generate .env.example from the schema
   --schema <path>
   --out <path>                    (default: .env.example)
 ```
